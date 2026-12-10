@@ -165,7 +165,7 @@ def isBridge(point, dest, graph):
     else:
         return True
 
-def getEulerUtil(u, graph, edges, distanceTraveled):
+def getEulerUtil(u, graph, edges, distanceTraveled=0) -> int: 
     bridges = []
     nonBridges = []
     for option in graph[u]:
@@ -179,17 +179,15 @@ def getEulerUtil(u, graph, edges, distanceTraveled):
     else:
         next = bridges[0]
     distanceTraveled += removeEdge(graph, u, next)
-    print(f'removing {u, next} distance {distanceTraveled}')
     edges.append(next)
     try:
-        getEulerUtil(next, graph, edges, distanceTraveled)
+        return getEulerUtil(next, graph, edges, distanceTraveled)
     except KeyError:
-        return
+        return distanceTraveled/100
 
-def getEulerTour(graph):
-    distanceTraveled = 0
-    edges = ["TH1"]
-    getEulerUtil("TH1", graph, edges, distanceTraveled)
+def getEulerTour(graph, start):
+    edges = [start]
+    distanceTraveled = getEulerUtil(start, graph, edges)
     return edges, distanceTraveled
 
 graph = deepcopy(graph2)
@@ -215,7 +213,7 @@ for pair in pairsToDupe:
         addEdge(graph, pairPath[i], pairPath[i+1], allDistances[pairPath[i]][pairPath[i+1]])
         addEdge(graph, pairPath[i+1], pairPath[i], allDistances[pairPath[i]][pairPath[i+1]])
 
-route, finalDist = getEulerTour(graph)
-print(route)
+route, finalDist = getEulerTour(graph, "TH1")
+print(f'Route: {route}')
 
 print(f'Route Distance: {finalDist}mi.')
