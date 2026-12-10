@@ -164,9 +164,7 @@ def isBridge(point, dest, graph):
         return False
     else:
         return True
-        
-# Recursively collect the Eulerian 
-# path/circuit starting from u
+
 def getEulerUtil(u, graph, edges, distanceTraveled):
     bridges = []
     nonBridges = []
@@ -201,8 +199,6 @@ for point in graph:
     graph[point] = [(x[0], x[1]*100) for x in edges]
 
 odds = getAllOdds(graph)
-# print(odds)
-
 allDistances = {}
 for vertex in graph.keys():
     dists, _ = shortestDistances(graph, vertex)
@@ -210,32 +206,16 @@ for vertex in graph.keys():
 
 groupings = []
 generatePairings(odds, len(odds), 0, groupings)
-
-
-
 pairsToDupe = findShortestGroupingOfPairs(groupings, allDistances)
-# print(pairsToDupe)
 
-# print(allDistances)
 for pair in pairsToDupe:
-    # more float/binary decimal shenanigan workarounds
-    # print(pair)
-    # weight = allDistances[pair[0]][pair[1]]
-    # print(weight)
-    # print(shortestPath(graph, pair[0], pair[1]))
     pairPath = shortestPath(graph, pair[0], pair[1])[1]
     
     for i in range(len(pairPath)-1):
-
-        # print(f'adding {pairPath[i], pairPath[i+1]}')
         addEdge(graph, pairPath[i], pairPath[i+1], allDistances[pairPath[i]][pairPath[i+1]])
         addEdge(graph, pairPath[i+1], pairPath[i], allDistances[pairPath[i]][pairPath[i+1]])
-        # print(f'Adding edge: {pairPath[i], pairPath[i+1], allDistances[pairPath[i]][pairPath[i+1]]}')
 
 route, finalDist = getEulerTour(graph)
 print(route)
 
-# for i in range(len(route)-1):
-#     finalDist += allDistances[route[i]][route[i+1]]
-#     print(f'[{route[i],route[i+1]}] - distance: {allDistances[route[i]][route[i+1]]}')
 print(f'Route Distance: {finalDist}mi.')
