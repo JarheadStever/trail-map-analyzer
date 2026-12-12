@@ -1,5 +1,8 @@
 from copy import deepcopy
 from heapq import heappop, heappush, heapify
+# from time import time
+
+# startTime = time() 
 
 graph2 = {
     "TH1": [("J1", 0.11)],
@@ -190,17 +193,30 @@ def getEulerTour(graph, start):
     distanceTraveled = getEulerUtil(start, graph, edges)
     return edges, distanceTraveled
 
+def duplicateDeadEnds(graphIn, distances):
+    graph = deepcopy(graphIn)
+    for vertex in graphIn:
+        print(vertex)
+        v = graphIn.get(vertex)
+        print(v)
+        if len(v) == 1:
+            addEdge(graph, vertex, v[0][0], distances[vertex][v[0][0]])
+            addEdge(graph, v[0][0], vertex, distances[vertex][v[0][0]])
+    return graph
+
 graph = deepcopy(graph2)
 for point in graph:
     edges = graph[point]
     # float/binary decimal shenanigans work around
     graph[point] = [(x[0], x[1]*100) for x in edges]
 
-odds = getAllOdds(graph)
 allDistances = {}
 for vertex in graph.keys():
     dists, _ = shortestDistances(graph, vertex)
     allDistances[vertex] = dists
+
+graph = duplicateDeadEnds(graph, allDistances)
+odds = getAllOdds(graph)
 
 groupings = []
 generatePairings(odds, len(odds), 0, groupings)
@@ -217,3 +233,6 @@ route, finalDist = getEulerTour(graph, "TH1")
 print(f'Route: {route}')
 
 print(f'Route Distance: {finalDist}mi.')
+
+# finishTime = time() - startTime
+# print(f'elapsed = {finishTime}')
