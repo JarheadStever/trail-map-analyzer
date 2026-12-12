@@ -2,7 +2,7 @@ from copy import deepcopy
 from heapq import heappop, heappush, heapify
 from time import time
 
-startTime = time() 
+# startTime = time() 
 
 graph2 = {
     "TH1": [("J1", 0.11)],
@@ -234,5 +234,5 @@ print(f'Route: {route}')
 
 print(f'Route Distance: {finalDist}mi.')
 
-finishTime = time() - startTime
-print(f'elapsed = {finishTime}')
+# finishTime = time() - startTime
+# print(f'elapsed = {finishTime}')
